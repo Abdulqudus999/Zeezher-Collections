@@ -1,0 +1,128 @@
+import React from 'react'
+import '../components/theme.css'
+import { FaFacebookF, FaHeart, FaInstagram, FaTwitter } from 'react-icons/fa'
+
+const Footer = () => {
+  return (
+    <footer className='relative overflow-hidden font-serif bg-gradient-to-b from-pink-100 to-rose-400 text-white pt-16 px-6 sm:px-10 lg:px-16'>
+      {/* Floating Hearts */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {
+          Array.from({length: 20}).map((_, i) => (
+              <FaHeart key={i} className="absolute text-red-400 opacity-50 animate-float" style={{
+                top: `${Math.random() * 100}%`,
+                left: `${Math.random() * 100}%`,
+                fontSize: `${Math.random() * 3 + 1}rem`,
+                animationDuration: `${Math.random() * 3 + 2}s`,
+              }} />
+          ))
+        }
+      </div>
+      <div className='relative z-10 max-w-7xl mx-auto text-center'>
+        <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12'>
+          {/* Brand Section */}
+          <div className='space-y-6'>
+            <h3 className='text-3xl font-extrabold text-rose-800 flex items-center justify-center'>
+              <span className='mr-2 text-5xl'>
+                  ❤️
+              </span>
+              Zeezher Collections
+            </h3>
+            <p className='text-red-800 text-lg'>
+              Discover elegance with Zeezher Collections
+            </p>
+            <div className='flex justify-center space-x-6 text-3xl'>
+              <a href="#" className='transition-colors duration-300 text-blue-700'>
+                <FaFacebookF />
+              </a>
+              <a href="#" className='transition-colors duration-300 text-red-700'>
+                <FaInstagram/>
+              </a>
+              <a href="#" className='transition-colors duration-300 text-blue-400'>
+                <FaTwitter />
+              </a>
+            </div>
+          </div>
+          {/* Picks */}
+          <div className='space-y-6 text-lg'>
+            <h4 className='text-2xl font-bold text-red-800'>
+              Pick Yours
+            </h4>
+            <nav className='flex flex-col space-y-3'>
+              {
+                [
+                "Couple Outfits",
+                "Romantic Dresses",
+                "Love-themed Accessories",
+                "Gift Packages",
+                "Date Night Styles",
+              ].map((link)=> (
+                <a href="#" key={link} className='transition-colors duration-300 text-rose-800'>
+                  {link}
+                </a>
+              ))
+
+              }
+            </nav>
+          </div>
+          {/* Buy from us today */}
+          <div className='space-y-6 text-lg'>
+            <h4 className='text-2xl font-bold text-red-800'>
+              Buy From Us
+            </h4>
+            <nav className='flex flex-col space-y-3'>
+              {
+                [
+                "Contact Us",
+                "Gift Wrapping",
+                "Romantic Surprises",
+                "Love Notes",
+                "Special Requests",
+              ].map((link)=> (
+                <a href="#" key={link} className='transition-colors duration-300 text-rose-800'>
+                  {link}
+                </a>))
+              }
+            </nav>
+          </div>
+          {/* NewsLetter */}
+          <div className='space-y-6 text-lg'>
+            <h4 className='text-2xl font-bold text-red-800'>
+              NewsLetter
+            </h4>
+            <p className='text-rose-700'>
+              Get updates on our new arrivals and sweet offers
+            </p>
+            <form className='flex flex-col space-y-4'>
+              <input type="email" placeholder='Your Email' className='p-3 rounded-full bg-pink-700 border border-pink-600 focus:outline-none focus:border-pink-300 placeholder-gray-200 text-lg transition-colors duration-300'/>
+              <button className='bg-pink-500 hover:bg-pink-400 transition-colors duration-300 text-white py-3 px-6 rounded-full font-bold text-lg' type='submit'>
+                💝 Send with love
+              </button>
+            </form>
+          </div>
+        </div>
+        {/* Divider */}
+        <div className='relative border-t border-pink-700 py-8'>
+          <div className='absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-pink-900 px-6 py-2 rounded-full'>
+          <span className='text-3xl'>💞</span></div>
+        </div>
+        <p className='text-black text-lg'>
+          &copy; {new Date().getFullYear()} Zeezher Collections. Made In Nigeria.
+        </p>
+        <div className='mt-4 flex flex-wrap justify-center space-x-2 sm:space-x-3 lg:space-x-4 text-sm sm:text-base md:text-lg lg:text-xl'>
+          {["#ElegantStyle", "#ZeezherCollections"].map((tag)=> (
+            <span className='text-black' key={tag}>
+              {tag}
+            </span>
+          ))}
+        </div>
+        <br />
+        <p className='text-center cursor-pointer text-black text-xl hover:text-purple-400'>
+          Built with ❤️ by Qudusoft Solutions
+        </p>
+      </div>
+    </footer>
+  )
+}
+
+export default Footer
